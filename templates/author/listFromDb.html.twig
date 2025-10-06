@@ -1,0 +1,42 @@
+
+
+<a href="{{path('addAuthor')}}"> Add new author</a>
+{% if list is defined and list is not empty %}
+
+<table align="center" border="1">
+
+    <tr>
+        <td>Id</td>
+       
+        <td>username</td>
+        <td>email</td>
+        <td>Actions</td>
+       
+    </tr>
+
+
+
+    {% for author in list  %}
+
+    <tr>
+        <td>{{author.id}}</td>
+        <td>{{author.username|upper}}</td>
+        <td>{{author.email}}</td> 
+                <td><a href="{{path('authorDetails',{'ide':author.id})}}">details</a>
+                
+                <a href="{{path('delete', {id : author.id} )}}"> delete</a>
+                            <a href="{{path('updateAuthor', {idA: author.id} )}}"> update</a>
+   
+            
+            </td>
+
+    </tr>
+
+    {% endfor %}
+</table>
+
+{% else %}
+
+<h1>No authors !!!!</h1>
+
+{% endif %}

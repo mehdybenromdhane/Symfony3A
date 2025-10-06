@@ -1,0 +1,42 @@
+
+
+{% if list is defined and list is not empty %}
+
+<table align="center" border="1">
+
+    <tr>
+        <td>Id</td>
+        <td>picture</td>
+        <td>username</td>
+        <td>email</td>
+        <td>Number of books</td>
+        <td>Details</td>
+    </tr>
+
+
+
+    {% set totalBooks = 0  %}
+
+    {% for author in list  %}
+
+    {% set totalBooks = totalBooks + author.nb_books %}
+    <tr>
+        <td>{{author.id}}</td>
+        <td><img  width="70"   src ="{{asset(author.picture)}}"/></td>
+        <td>{{author.username|upper}}</td>
+        <td>{{author.email}}</td> 
+        <td>{{author.nb_books}}</td>
+        <td><a href="{{path('authorDetails',{'ide':author.id})}}">details</a></td>
+    </tr>
+
+    {% endfor %}
+</table>
+
+<h1>Number of authors : {{list|length}}   with total books = {{totalBooks}}</h1>
+
+
+{% else %}
+
+<h1>No authors !!!!</h1>
+
+{% endif %}
