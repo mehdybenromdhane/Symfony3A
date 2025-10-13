@@ -40,4 +40,14 @@ class AuthorRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    public function findAuthorByMinMax($min, $max)
+    {
+        $em = $this->getEntityManager();
+        $query = $em->createQuery('SELECT a FROM App\Entity\Author a WHERE a.nb_books BETWEEN :min and :max');
+        $query->setParameters(['min' => $min, 'max' => $max]);
+
+        $results = $query->getResult();
+        return $results;
+    }
 }

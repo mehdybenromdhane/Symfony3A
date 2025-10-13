@@ -3,6 +3,19 @@
 <a href="{{path('addAuthor')}}"> Add new author</a>
 {% if list is defined and list is not empty %}
 
+
+
+<center>
+    <h1>Seach By number of books</h1>
+<form action="{{path('searchByNumberOfBooks')}}">
+    <label for="">Min </label>
+    <input type="number" name="min">
+
+    <label for="">Max </label>
+    <input type="number" name="max">
+    <input type="submit" value="search">
+</form>
+</center>
 <table align="center" border="1">
 
     <tr>

@@ -1,0 +1,36 @@
+
+
+{% if list is defined and list is not empty %}
+
+<table align="center" border="1">
+
+    <tr>
+        <td>Id</td>
+        <td>title</td>
+        <td>category</td>
+        <td>publication Date</td>
+    </tr>
+
+
+
+
+    {% for book in list  %}
+
+    <tr>
+        <td>{{book.id}}</td>
+        <td>{{book.title|upper}}</td>
+        <td>{{book.category}}</td> 
+        <td>{{book.publicationDate | date}}</td>
+    </tr>
+
+    {% endfor %}
+</table>
+
+<h1>Number of books : {{list|length}}  </h1>
+
+
+{% else %}
+
+<h1>No books !!!!</h1>
+
+{% endif %}

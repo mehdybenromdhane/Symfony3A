@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Book;
 use App\Form\BookType;
+use App\Repository\BookRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,5 +30,14 @@ final class BookController extends AbstractController
         }
 
         return $this->render('book/addBook.html.twig', ['f' => $form]);
+    }
+
+
+
+    #[Route('/listbooks', name: "listbooks")]
+    public function listBooks(BookRepository $repo)
+    {
+
+        return $this->render('book/list.html.twig', ['list' => $repo->findBookByCategory()]);
     }
 }

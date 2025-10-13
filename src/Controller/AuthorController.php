@@ -149,4 +149,17 @@ final class AuthorController extends AbstractController
 
         return $this->render('author/add.html.twig', ['formAuthor' => $form]);
     }
+
+
+
+
+    #[Route('/minMax', name: "searchByNumberOfBooks")]
+    public function minMax(AuthorRepository $repo, Request $req)
+    {
+
+        $min = $req->get('min');
+        $max = $req->get('max');
+
+        return $this->render('author/minMax.html.twig', ['list' => $repo->findAuthorByMinMax($min, $max)]);
+    }
 }
