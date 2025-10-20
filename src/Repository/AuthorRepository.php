@@ -50,4 +50,26 @@ class AuthorRepository extends ServiceEntityRepository
         $results = $query->getResult();
         return $results;
     }
+
+    public function searchByUsername($username)
+    {
+
+        $em = $this->getEntityManager();
+
+        $query = $em->createQuery('SELECT a FROM App\Entity\Author a WHERE a.username LIKE :name ')
+
+            ->setParameter('name', '%' . $username . '%');
+
+        return $query->getResult();
+    }
+
+    public function search($value)
+    {
+        return $this->createQueryBuilder('a')
+            ->where('a.username LIKE :val')
+            ->setParameter('val', '%' . $value . '%')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
 }

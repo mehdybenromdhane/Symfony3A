@@ -6,6 +6,7 @@ use App\Entity\Author;
 use App\Entity\Book;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -18,6 +19,10 @@ class BookType extends AbstractType
             ->add('title')
             ->add('publicationDate')
             ->add('enabled')
+
+            ->add('category', ChoiceType::class, [
+                'choices' => ['Science' => 'Science', 'Romance' => 'Romance', 'Aventure' => 'Aventure']
+            ])
             ->add('author', EntityType::class, [
                 'class' => Author::class,
                 'choice_label' => 'username',

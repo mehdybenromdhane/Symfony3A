@@ -2,6 +2,51 @@
 
 {% if list is defined and list is not empty %}
 
+
+
+<center>
+
+    
+
+    <h1> Quote for today : {{msg}}</h1>
+    <h1>Update category</h1>
+
+
+    <form action="{{path('authorBooks')}}">
+        <label for="">author</label>
+
+        <input type="text" name="author" id="">
+
+        <input type="submit" value="get books">
+    </form>
+
+    <form action="{{path('updateCat')}}">
+
+        <label for="">Old Category</label>
+
+        <select name="old" id="">
+
+            {% for b in list %}
+            <option value="{{b.category}}">{{b.category}}</option>
+            {% endfor %}
+        </select>
+
+
+        <label for="">New Category</label>
+        <select name="new" id="">
+
+            {% for b in list %}
+            <option value="{{b.category}}">{{b.category}}</option>
+            {% endfor %}
+        </select>
+
+
+        <input type="submit" value="change">
+    </form>
+</center>
+
+
+
 <table align="center" border="1">
 
     <tr>

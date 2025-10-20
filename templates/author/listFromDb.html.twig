@@ -15,7 +15,20 @@
     <input type="number" name="max">
     <input type="submit" value="search">
 </form>
+
+
+<h1>Search author</h1>
+
+<form action="{{path('search')}}">
+
+
+    <input type="text" name="username" placeholder="Serach by username ...">
+<input type="submit" value="search">
+
+</form>
 </center>
+
+
 <table align="center" border="1">
 
     <tr>
@@ -23,6 +36,7 @@
        
         <td>username</td>
         <td>email</td>
+        <td>Number of books</td>
         <td>Actions</td>
        
     </tr>
@@ -35,6 +49,8 @@
         <td>{{author.id}}</td>
         <td>{{author.username|upper}}</td>
         <td>{{author.email}}</td> 
+
+        <td>{{author.nbBooks}}</td>
                 <td><a href="{{path('authorDetails',{'ide':author.id})}}">details</a>
                 
                 <a href="{{path('delete', {id : author.id} )}}"> delete</a>

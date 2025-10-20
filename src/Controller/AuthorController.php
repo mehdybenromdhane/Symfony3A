@@ -162,4 +162,15 @@ final class AuthorController extends AbstractController
 
         return $this->render('author/minMax.html.twig', ['list' => $repo->findAuthorByMinMax($min, $max)]);
     }
+
+
+    #[Route('/search', name: "search")]
+    public function search(AuthorRepository $repo, Request $req)
+    {
+
+
+        $username = $req->get('username');
+
+        return $this->render('author/listFromDb.html.twig', ['list' => $repo->search($username)]);
+    }
 }
